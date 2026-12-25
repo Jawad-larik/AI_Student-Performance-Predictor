@@ -1,0 +1,2 @@
+# Local artifacts
+Run prepare, train, evaluate locally. `risk.skops`, `training.json`, and `release.json` are ignored. The application checks feature order, cutoff, sklearn version, artifact hash, matching training manifest and passed offline gate, and refuses untrusted serialized types. Never download arbitrary model artifacts or upload models through the UI. Hashes detect mismatches but are not authentication: only use artifacts you generated in a trusted local workspace. No protected data or binary model is committed in this modernization.

@@ -1,127 +1,85 @@
-🎓 AI Student Performance Predictor
+# Student Success Analytics & Early Warning System
 
-Predicting Academic Performance with AI
+An educational analytics and point-in-time machine learning research prototype that evaluates whether first-four-week learning engagement can identify learners who may benefit from voluntary academic support. Built with Python, pandas, scikit-learn and Streamlit.
 
-This project is a multi-page Streamlit web application that uses a machine learning model to predict a student's academic performance as Low, Medium, or High. It analyzes factors like test scores, parental education, and test preparation to generate a prediction and explains the reasoning behind it using SHAP.
+**Research prototype only.** Individual examples are synthetic; the historical dataset is not a live student monitoring system. Do not use this project for grading, admissions, discipline or automated decisions.
 
-✨ Key Features
+## What it does
 
-🤖 AI-Powered Predictions: Uses a Random Forest Classifier trained on student data, achieving 96.5% accuracy.
+- Explore historical aggregate enrollment outcomes and engagement by course presentation.
+- Evaluate failure or withdrawal after the start of day 28 using only data available through day 27.
+- Compare calibrated classifiers against simple baselines and inspect precision, recall, calibration and subgroup results.
+- Explore synthetic student engagement; individual estimates require a compatible locally trained model with a passed offline gate.
+- Calculate existing grade categories deterministically, preserving the original project's core functionality.
 
-💡 Model Explanations: Integrated SHAP (SHapley Additive exPlanations) to show which factors (e.g., "writing_score" or "lunch") had the biggest impact on each prediction.
+## Verified holdout results
 
-📊 Multi-Page Dashboard: A clean, multi-page interface for navigation:
+Open University Learning Analytics Dataset (OULAD), historical 2014J holdout. Student IDs are purged across final partitions. The candidate was selected on earlier cohorts; calibration and threshold selected on distinct 2014B students.
 
-Predict: An interactive form to input student data and get a prediction.
+| Metric | Result |
+|---|---:|
+| Eligible enrollments across presentations | 27,434 |
+| Holdout enrollments | 9,126 |
+| Holdout event prevalence / constant baseline AP | 0.4023 |
+| Low week-four engagement baseline AP | 0.5315 |
+| Selected calibrated logistic regression AP | 0.5713 |
+| ROC-AUC | 0.6663 |
+| Brier score | 0.2246 |
+| Precision at frozen threshold | 0.6582 |
+| Recall at frozen threshold | 0.2193 |
+| Alert fraction | 13.40% |
 
-Data Exploration: Visualizes global feature importance and the correlation between test scores.
+Paired student-grouped bootstrap 95% interval for AP difference versus stronger baseline: [0.0288, 0.0512] (1,000 valid replicates). Offline numerical gate passed. Recall is low: 2,866 of 3,671 holdout events were not flagged, so it cannot replace ordinary student support. No real-world deployment or causal intervention effectiveness has been validated. See [model card](docs/model-card.md) and [full aggregate evaluation](reports/evaluation.json).
 
-About: Contains detailed project information.
+## Local setup (Windows PowerShell)
 
-🎨 Modern UI/UX: Features a custom-styled, animated gradient title, a light/dark mode toggle, and a consistent footer.
+```powershell
+git clone https://github.com/Jawad-larik/AI_Student-Performance-Predictor.git
+Set-Location AI_Student-Performance-Predictor
+git switch modernization/student-success   # while review branch is pending
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip install -e . --no-deps
+.\.venv\Scripts\python.exe -m streamlit run Home.py
+```
 
-📷 App Preview
+The app works without downloading OULAD or loading a model. From the repository root, after following [data instructions](data/README.md), optionally reproduce the study:
 
-(Add your screenshots here! Just drag and drop them into your GitHub repo and update the paths.)
+```powershell
+.\.venv\Scripts\python.exe scripts/prepare_data.py
+.\.venv\Scripts\python.exe scripts/train_model.py
+.\.venv\Scripts\python.exe scripts/evaluate_model.py
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m ruff check src scripts tests pages Home.py
+.\.venv\Scripts\python.exe -m pip_audit -r requirements.txt -r requirements-dev.txt
+```
 
-Prediction Page
+The TOML experiment configuration fixes the cutoff, seed and simulated capacity. Do not repeatedly tune using the 2014J holdout. Generated models and record-level datasets stay local and ignored.
 
-Data Exploration Page
+## Architecture and repository
+```text
+Official OULAD -> schema/checksum -> eligible cohort -> point-in-time features
+  -> historical splits -> candidate selection -> calibration -> threshold
+  -> untouched holdout evaluation -> local model and aggregate evidence
+  -> Streamlit analytics / synthetic warning / model evidence / grade explorer
+```
+- `src/student_success/`: reusable data, feature, split, training, evaluation and inference modules.
+- `scripts/`: prepare, train and evaluate entry points.
+- `pages/`: Streamlit pages; `Home.py` is entry point.
+- `data/fixtures/`: hand-authored synthetic test fixtures.
+- `reports/`: aggregate evidence only; `models/`: local artifact contract.
+- `tests/`: point-in-time, model and UI smoke tests; GitHub Actions runs lint, tests and dependency audit.
 
+See [architecture](docs/architecture.md), [data card](docs/data-card.md) and [design decision](docs/adr/0001-point-in-time-risk.md).
 
+## Original project and academic integrity
 
+The original project categorized performance using the same examination scores that defined its label. Its 96.5% retrospective classification accuracy was affected by target leakage and is not evidence of future prediction. See [legacy audit](docs/legacy-audit.md). The original notebook, CSV, binary pipeline, style file and old dependency manifest remain in Git history and the repository, but are not used by the modernized inference path. Do not load the old pickle/joblib from untrusted sources.
 
+## Attribution
 
-The main prediction page with interactive inputs.
+Kuzilek, J., Hlosta, M., & Zdrahal, Z. (2017). Open University Learning Analytics dataset. *Scientific Data*, 4, 170171. https://doi.org/10.1038/sdata.2017.171. Dataset from [UCI](https://doi.org/10.24432/C5KK69), listed under CC BY 4.0. Derived aggregate reports are computed from the source; synthetic examples are not real student records. No source-code license is being added in this modernization.
 
-The data exploration page showing feature importance.
+**Muhammad Jawad Larik** · [Portfolio](https://jawadlarik.vercel.app/) · [GitHub](https://github.com/Jawad-larik)
 
-🛠️ Tech Stack
-
-Python: Core programming language.
-
-Streamlit: For building the interactive web application.
-
-Scikit-learn: For building the ColumnTransformer pipeline and training the RandomForestClassifier.
-
-Pandas: For data manipulation and a background dataset for SHAP.
-
-SHAP: For model explainability.
-
-Joblib: For saving and loading the trained model pipeline.
-
-Matplotlib & Seaborn: For creating visualizations in the "Data Exploration" page.
-
-📂 File Structure
-
-The project uses a modern multi-page app structure:
-
-AI-Student-Performance-Predictor/
-│
-├── 1_🚀_Predict.py         # Main app page for predictions
-├── style.py               # Shared CSS and footer function
-├── requirements.txt       # All Python dependencies
-│
-├── model_train_file.ipynb # Jupyter Notebook used for model training
-├── student_performance_pipeline.joblib  # The pre-trained model file
-├── study_performance.csv  # The dataset used for training
-│
-├── pages/                   # Folder for all other app pages
-│   ├── 2_📊_Data_Exploration.py # Data insights page
-│   └── 3_ℹ️_About.py           # Project details page
-│
-└── README.md                # You are here
-
-
-🚀 How to Run Locally
-
-Follow these steps to run the app on your local machine.
-
-1. Clone the Repository
-
-git clone [https://github.com/YourUsername/AI-Student-Performance-Predictor.git](https://github.com/YourUsername/AI-Student-Performance-Predictor.git)
-cd AI-Student-Performance-Predictor
-
-
-2. Create a Virtual Environment (Recommended)
-
-# Windows
-python -m venv venv
-venv\Scripts\activate
-
-# macOS / Linux
-python3 -m venv venv
-source venv/bin/activate
-
-
-3. Install Dependencies
-This project requires the Python packages listed in requirements.txt.
-
-pip install -r requirements.txt
-
-
-4. Run the Streamlit App
-The command will automatically find the pages/ folder and build the sidebar navigation.
-
-streamlit run 1_🚀_Predict.py
-
-
-Open your browser and go to http://localhost:8501 to use the app!
-
-🧠 Model & Data
-
-Dataset: The model was trained on the Student Performance in Exams dataset from Kaggle.
-
-Model: RandomForestClassifier (within an sklearn.pipeline.Pipeline).
-
-Performance: Achieved 96.5% accuracy on the 20% test split.
-
-Key Features: The model identified the three test scores (writing_score, reading_score, math_score) as the most significant predictors of overall performance.
-
-👨‍💻 Author
-
-Your Name Here
-
-GitHub: [@Jawad-Larik](https://github.com/Jawad-larik)
-
-LinkedIn: [Jawad_larik01]([https://www.linkedin.com/in/jawad-larik01))
+**Security review:** The dependency audit reports an unresolved Pillow advisory with no listed fixed version. See [security review](docs/security-review.md). This review branch is not production-ready.

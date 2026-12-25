@@ -1,0 +1,62 @@
+{
+  "source": "OULAD",
+  "cutoff_day": 28,
+  "source_sha256": {
+    "studentInfo": "815fbc3e2de29f79900bc63f0345a35db62c9146afaa1d86e7107b8b3beffc60",
+    "studentRegistration": "bbc87a0de1fe2a9ec6decce1ca6c1a02cf17b54ad3bdcc673fc6413b41c61d47",
+    "studentVle": "52668253d876c5becbcb72185977152700cecab2942aca807fecc3dd54b937f0"
+  },
+  "quality": {
+    "input": 32593,
+    "invalid": 147,
+    "withdrawn_before_cutoff": 4994,
+    "registered_after_cutoff": 18,
+    "eligible": 27434
+  },
+  "cohorts": [
+    {
+      "presentation": "2013B",
+      "enrollments": 4122,
+      "events": 2029,
+      "mean_weekly_clicks": [
+        81.1327025715672,
+        72.34352256186317,
+        99.35516739446871,
+        78.40538573508006
+      ]
+    },
+    {
+      "presentation": "2013J",
+      "enrollments": 7680,
+      "events": 3207,
+      "mean_weekly_clicks": [
+        69.02018229166667,
+        63.08567708333333,
+        81.8484375,
+        58.29895833333333
+      ]
+    },
+    {
+      "presentation": "2014B",
+      "enrollments": 6506,
+      "events": 3149,
+      "mean_weekly_clicks": [
+        64.28343067937288,
+        58.32231786043652,
+        72.53212419305257,
+        55.94943129418998
+      ]
+    },
+    {
+      "presentation": "2014J",
+      "enrollments": 9126,
+      "events": 3671,
+      "mean_weekly_clicks": [
+        72.57977207977208,
+        64.45518299364453,
+        81.7284681130835,
+        55.90105193951348
+      ]
+    }
+  ]
+}

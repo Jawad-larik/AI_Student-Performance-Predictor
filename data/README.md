@@ -1,0 +1,5 @@
+# Data acquisition
+OULAD official source: https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset
+Download the archive from the official page and extract it into ignored `data/raw/` (not a nested folder). Required CSVs: studentInfo.csv, studentRegistration.csv, studentVle.csv. Check archive provenance before use. The data summary records SHA-256 values of the actual three input files; only this evaluated source revision is accepted. The source is listed as CC BY 4.0; cite Kuzilek, Hlosta and Zdrahal (2017), DOI 10.1038/sdata.2017.171, and UCI DOI 10.24432/C5KK69. No student-level data is published. Do not upload local university records. Fixtures are entirely synthetic. No upload or live data ingestion is supported.
+
+The full source has 32,593 enrollment rows and 10,655,280 click log rows. Only events on days 0–27 after registration count, with positive clicks. Zero observed activity is interpreted only within this verified historical snapshot, never as proof of disengagement or missing feed completeness for real systems.
