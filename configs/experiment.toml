@@ -1,0 +1,8 @@
+cutoff = 28
+seed = 42
+capacity = 0.20
+bootstrap_reps = 1000
+raw = "data/raw"
+processed = "data/processed"
+reports = "reports"
+models = "models"
